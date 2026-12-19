@@ -1,18 +1,18 @@
 Your sales agent doesn't need a bigger context window.
 It needs to remember the deal you lost in September.
 
-I built DealMemory, a sales agent that briefs reps before every call.
+I built DealMemory, an agent that briefs sales reps before every call.
 
-Version 1 had no memory. Its advice for a freight deal: "consider offering incentives."
+Without memory, its advice on a freight deal: "consider offering incentives."
 
-Version 2 runs on Hindsight agent memory. Same model. It said: don't discount. We lost Kestrel by discounting early; we won Corvane with a paid pilot instead.
+With Hindsight agent memory, same model: don't discount. We lost Kestrel by discounting early; we won Corvane with a paid pilot.
 
 What made the difference:
 
-→ One memory bank per customer. No cross-account leakage, by design.
-→ Retain every call with its real date. Objections get resolved; memory should know when.
-→ Recall with narrow questions ("what did I promise, by when?") instead of one big dump.
-→ When a deal closes, write the lesson back to a shared playbook. Every future brief learns from it.
+→ One memory bank per customer. No cross-account leaks.
+→ Retain every call with its real date.
+→ Recall with narrow questions ("what did I promise, by when?").
+→ When a deal closes, write the lesson to a shared playbook. Every future brief learns from it.
 
 Code: https://github.com/Blushpen/ai-agent
 
