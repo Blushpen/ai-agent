@@ -1,8 +1,8 @@
 # I Gave My Sales Agent Hindsight Memory and It Stopped Discounting
 
-The first version of my sales agent told a rep to offer a 20% discount to close a freight company before their board meeting. That's reasonable advice in general. For this account, it was exactly the wrong move: two months earlier we had lost a near-identical deal *because* we discounted early, and the CFO read the discount as proof our price was inflated.
+Before I gave my sales agent memory, I asked it to prep me for a CFO decision call. It confidently listed the stakeholders by name, and none of them existed. Then it reminded me of a "$10K discount" I had committed to. I never offered one. Two months earlier, discounting early is exactly what lost us a near-identical deal.
 
-The agent didn't know that, because the agent didn't remember anything. Every prompt started from zero.
+The model wasn't broken. It just didn't remember anything, so it filled the gaps with plausible fiction. Every prompt started from zero.
 
 This is the story of DealMemory, the sales intelligence agent I built for B2B account executives, and of why the most important design decision wasn't the model or the prompt. It was giving the agent a real memory with [Hindsight](https://github.com/vectorize-io/hindsight).
 
@@ -117,7 +117,7 @@ When a deal closes, the agent recalls that deal's whole history, writes a short 
 
 Same model, same prompt scaffold, same upcoming call: "Decision call with the CFO next week" for Northwind Logistics.
 
-**Without memory**, the brief was what you'd expect: "Identify key decision makers. Prepare to address pricing concerns. Emphasize ROI and implementation support. Consider offering incentives to accelerate the decision."
+**Without memory**, the brief looked professional and was mostly invented: a stakeholder table with made-up names, objections nobody raised, and a "Commitments You Made" section listing a $10K discount and a free data-migration sprint that were never discussed. For a rep walking into a CFO call, that's worse than no brief at all.
 
 **With Hindsight memory**, it read like a sales manager had been on every call:
 
@@ -131,7 +131,7 @@ Same model, same prompt scaffold, same upcoming call: "Decision call with the CF
 >
 > **Talk track:** Don't match Stampli's discount; trade price for term or pilot structure.
 
-The memory-less agent suggested "incentives." The memory-backed agent told the rep not to discount, and why, citing a deal the rep might never have worked on.
+The memory-less agent invented a discount we'd supposedly promised. The memory-backed agent told the rep not to discount, and why, citing a deal the rep might never have worked on.
 
 ## Lessons learned
 
@@ -150,5 +150,7 @@ The memory-less agent suggested "incentives." The memory-backed agent told the r
 The obvious next step is wiring retain directly to call transcripts from Gong or Zoom, so reps never paste notes at all, and to CRM stage changes so close-won and close-lost lessons get written automatically. The memory layer doesn't change. That's the point.
 
 If you're building agents that work with the same people more than once, read up on [what agent memory actually is](https://vectorize.io/what-is-agent-memory) before reaching for a bigger context window. And if you want to try the setup I used, the [Hindsight open-source repo](https://github.com/vectorize-io/hindsight) runs locally in Docker, and the [Hindsight documentation](https://hindsight.vectorize.io/) covers banks, retain, recall and reflect in detail.
+
+The full source for DealMemory is on GitHub: [github.com/Blushpen/ai-agent](https://github.com/Blushpen/ai-agent).
 
 My agent got better at sales not because the model got smarter, but because it finally remembered what happened.
