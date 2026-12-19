@@ -8,7 +8,7 @@ Sales reps waste hours re-reading CRM notes before every call, and still walk in
 
 | Without memory (stateless LLM) | With Hindsight memory |
 |---|---|
-| "Identify key stakeholders. Address pricing concerns. Highlight ROI." | "Helen Zhao (CFO) has final sign-off before the Dec 19 board. She does **not** want headcount-reduction talk; lead with the $240k early-pay discount capture. Stampli offered 20% off. Don't discount: on Kestrel, discounting early destroyed price credibility and we lost. Trade price for term like we did to win Corvane. ⚠️ You owe them the Corvane reference by Dec 2." |
+| "Identify key stakeholders. Address pricing concerns. Highlight ROI." | "Helen Zhao (CFO) has final sign-off before the Dec 19 board. She does **not** want headcount-reduction talk; lead with the $240k early-pay discount capture. Stampli offered 20% off. Don't discount: on Kestrel, discounting early destroyed price credibility and we lost. Offer a paid pilot instead of a discount, like we did to win Corvane. ⚠️ You owe them the Corvane reference by Dec 2." |
 
 ## Features
 
