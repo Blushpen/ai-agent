@@ -14,6 +14,6 @@ What made the difference:
 → Recall with narrow questions ("what did I promise, by when?") instead of one big dump.
 → When a deal closes, write the lesson back to a shared playbook. Every future brief learns from it.
 
-Code: [YOUR GITHUB REPO URL]
+Code: https://github.com/Blushpen/ai-agent
 
 #AIAgents #AgentMemory #Hindsight #LLM
