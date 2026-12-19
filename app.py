@@ -5,6 +5,7 @@ Run:  streamlit run app.py
 from __future__ import annotations
 
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -12,6 +13,21 @@ import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# On Streamlit Community Cloud, keys live in st.secrets; expose them as env vars
+# so the Hindsight and LLM clients pick them up the same way as a local .env.
+try:
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, (str, int, float, bool)):
+            os.environ.setdefault(_k, str(_v))
+except Exception:  # no secrets file locally
+    pass
+
+# DEMO_MODE=1 makes the public deployment read-only: visitors can generate briefs,
+# emails and answers, but cannot write to (or spam) the memory banks.
+DEMO_MODE = os.getenv("DEMO_MODE", "").strip().lower() in {"1", "true", "yes"}
+READ_ONLY_MSG = ("🔒 Read-only public demo: writing to memory is disabled here. "
+                 "Clone the repo and run it locally to try this.")
 
 from dealmemory.agent import DealAgent  # noqa: E402
 from dealmemory.memory import DealMemory, Recalled  # noqa: E402
@@ -49,6 +65,8 @@ with st.sidebar:
     st.divider()
     st.markdown(f"Rep: **{DATA['seller']['rep']}** · {DATA['seller']['product']}")
     st.caption(f"Memory bank: `deal-{acct_id}` + shared `sales-playbook`")
+    if DEMO_MODE:
+        st.info("Public demo (read-only). Code: github.com/Blushpen/ai-agent")
 
 tab_brief, tab_log, tab_email, tab_ask, tab_close = st.tabs(
     ["📋 Pre-call brief", "📝 Log a call", "✉️ Follow-up email", "💬 Ask memory", "🏁 Close deal"])
@@ -89,7 +107,9 @@ with tab_log:
     notes = st.text_area("Call notes", height=180,
                          value=held["notes"] if held else "",
                          placeholder="Who attended, what they said, objections, competitors, what you promised...")
-    if st.button("Retain call", type="primary", disabled=not notes.strip()):
+    if DEMO_MODE:
+        st.info(READ_ONLY_MSG)
+    if st.button("Retain call", type="primary", disabled=DEMO_MODE or not notes.strip()):
         with st.spinner("Retaining to Hindsight and extracting CRM updates..."):
             summary = agent.log_call(acct_id, acct["name"], call_type, call_date.isoformat(), notes)
         st.success(f"Stored in memory bank `deal-{acct_id}`.")
@@ -140,7 +160,9 @@ with tab_close:
                "future brief on every account learns from this outcome.")
     outcome = st.radio("Outcome", ["won", "lost"], horizontal=True)
     why = st.text_area("Why did we win/lose?", height=120)
-    if st.button("Record outcome", type="primary", disabled=not why.strip()):
+    if DEMO_MODE:
+        st.info(READ_ONLY_MSG)
+    if st.button("Record outcome", type="primary", disabled=DEMO_MODE or not why.strip()):
         with st.spinner("Distilling lesson and retaining to playbook..."):
             lesson = agent.close_deal(acct_id, acct["name"], outcome, date.today().isoformat(), why)
         st.success("Lesson added to `sales-playbook`.")

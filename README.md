@@ -77,6 +77,24 @@ python seed.py           # loads 4 accounts / 15 calls of realistic deal history
 streamlit run app.py
 ```
 
+## Deploy a public demo (free)
+
+Streamlit apps need a long-running server, so they don't run on Vercel's serverless functions. Use **Streamlit Community Cloud**:
+
+1. Create a Hindsight Cloud account at https://ui.hindsight.vectorize.io and get an API URL and key.
+2. Seed it once from your machine: put the cloud URL/key in `.env`, then run `python seed.py`.
+3. Go to https://share.streamlit.io, sign in with GitHub, click **Create app**, choose this repo, branch `main`, file `app.py`.
+4. Under **Advanced settings → Secrets**, paste:
+   ```toml
+   GROQ_API_KEY = "gsk_..."
+   HINDSIGHT_BASE_URL = "https://<your-hindsight-cloud-api-url>"
+   HINDSIGHT_API_KEY = "hsk_..."
+   DEMO_MODE = "1"
+   ```
+5. Click **Deploy**. You get a public `https://<name>.streamlit.app` link.
+
+`DEMO_MODE=1` makes the public app read-only: visitors can generate briefs, emails and answers, but "Log a call" and "Close deal" are disabled so nobody can write junk into the memory banks.
+
 ## Demo script (60 seconds)
 
 1. **Northwind Logistics → Pre-call brief** with the comparison on. The left side is generic; the right side names Helen the CFO, the Stampli 20% discount, the Dec 19 board deadline, and quotes the Kestrel loss and the Corvane win from the playbook.
