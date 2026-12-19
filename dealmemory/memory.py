@@ -47,19 +47,26 @@ class Recalled:
 
 class DealMemory:
     def __init__(self, base_url: str | None = None, api_key: str | None = None):
-        self.client = Hindsight(
-            base_url=base_url or os.getenv("HINDSIGHT_BASE_URL", "http://localhost:8888"),
-            api_key=api_key or os.getenv("HINDSIGHT_API_KEY") or None,
-            timeout=120.0,
-        )
+        self.base_url = base_url or os.getenv("HINDSIGHT_BASE_URL", "http://localhost:8888")
+        self.api_key = api_key or os.getenv("HINDSIGHT_API_KEY") or None
         self._known_banks: set[str] = set()
+
+    def _call(self, method: str, **kwargs):
+        """Run one Hindsight call on a fresh, short-lived client.
+
+        The sync client drives an aiohttp session on an event loop bound to the
+        calling thread. Web servers like Streamlit run each request on a different
+        thread, so a long-lived shared client fails ("Timeout context manager should
+        be used inside a task"). A client per call is cheap and thread-safe."""
+        with Hindsight(base_url=self.base_url, api_key=self.api_key, timeout=120.0) as client:
+            return getattr(client, method)(**kwargs)
 
     # ---------- banks ----------
     def ensure_bank(self, bank_id: str, name: str, mission: str) -> None:
         if bank_id in self._known_banks:
             return
         try:
-            self.client.create_bank(bank_id=bank_id, name=name, mission=mission)
+            self._call("create_bank", bank_id=bank_id, name=name, mission=mission)
         except Exception as exc:  # already exists -> fine
             if "exist" not in str(exc).lower() and "409" not in str(exc):
                 # Banks are also auto-created on first retain, so don't fail hard.
@@ -77,7 +84,7 @@ class DealMemory:
         so free-tier LLM rate limits (HTTP 429) surface here. Wait and retry."""
         for attempt in range(6):
             try:
-                self.client.retain(**kwargs)
+                self._call("retain", **kwargs)
                 return
             except Exception as exc:
                 msg = str(exc).lower()
@@ -118,7 +125,7 @@ class DealMemory:
     def recall(self, bank_id: str, query: str, budget: str = "mid",
                max_tokens: int = 3000) -> list[Recalled]:
         try:
-            resp = self.client.recall(bank_id=bank_id, query=query,
+            resp = self._call("recall", bank_id=bank_id, query=query,
                                       budget=budget, max_tokens=max_tokens)
         except Exception as exc:
             print(f"[memory] recall({bank_id}) failed: {exc}")
@@ -133,7 +140,7 @@ class DealMemory:
         return self.recall(PLAYBOOK_BANK, query)
 
     def reflect(self, bank_id: str, query: str, context: str | None = None) -> str:
-        resp = self.client.reflect(bank_id=bank_id, query=query, budget="mid",
+        resp = self._call("reflect", bank_id=bank_id, query=query, budget="mid",
                                    context=context)
         return resp.text
 
