@@ -1,0 +1,121 @@
+{
+  "seller": {
+    "company": "Ledgerline",
+    "product": "Ledgerline AP Automation",
+    "description": "Invoice capture, 3-way matching, approval workflows and ERP sync for mid-market finance teams. List price $42/user/month, platform fee $18k/yr.",
+    "rep": "Priya Raman"
+  },
+  "accounts": [
+    {
+      "id": "northwind-logistics",
+      "name": "Northwind Logistics",
+      "industry": "Freight & 3PL, 1,400 employees",
+      "deal_value": "$186,000 ARR",
+      "stage": "Evaluation",
+      "calls": [
+        {
+          "date": "2026-10-06",
+          "type": "Discovery call",
+          "notes": "Discovery call with Northwind Logistics. Attendees: Marcus Bell (Controller), Dana Okafor (AP Manager). Pain: AP team of 9 processes ~11,000 carrier invoices/month, mostly PDFs by email. Average invoice cycle time 14 days, losing early-payment discounts (2/10 net 30) worth an estimated $240k/yr. ERP is NetSuite. Marcus said the last automation project (Tipalti pilot in 2024) failed because OCR could not handle multi-page freight bills with accessorial charges. Dana is skeptical: 'every vendor says 95% accuracy'. Next step: send accuracy case study for freight invoices."
+        },
+        {
+          "date": "2026-10-20",
+          "type": "Demo",
+          "notes": "Demo for Northwind Logistics. Attendees: Marcus Bell, Dana Okafor, plus new stakeholder Raj Patel (IT Director). Ran their own sample of 40 freight bills live - 37 extracted correctly, 3 accessorial line items needed manual fix. Dana visibly warmed up after seeing their own invoices work. Raj raised SOC 2 Type II and asked whether we store invoice data in the US; also asked about NetSuite SuiteApp vs API integration. Competitor mention: they are also looking at Stampli; Marcus likes Stampli's invoice-level chat. Objection from Marcus: 'implementation took 5 months last time, we can't do that before Q1 close'. I promised a 6-week implementation plan and our SOC 2 report under NDA by Oct 27."
+        },
+        {
+          "date": "2026-11-10",
+          "type": "Pricing call",
+          "notes": "Pricing discussion with Northwind Logistics. Marcus Bell and new attendee Helen Zhao (CFO). Helen's priority is capturing the early-payment discounts, not headcount reduction - she said 'I don't want to hear about replacing my team'. Pricing objection: our quote of $186k ARR is 30% above Stampli's verbal number. Helen asked for a ROI model based on discount capture. Raj confirmed SOC 2 review passed. Risk: Helen mentioned budget freeze possible if Q4 freight volumes drop. I offered a pilot-to-paid structure: 60-day paid pilot at $15k credited against year one."
+        },
+        {
+          "date": "2026-11-24",
+          "type": "Follow-up call",
+          "notes": "Follow-up with Northwind Logistics. Dana Okafor and Marcus Bell. ROI model was well received - showed $240k discount capture plus $95k in duplicate-payment prevention. Dana is now our internal champion and is drafting the business case for Helen. Open items: Marcus wants a reference customer in freight/3PL; legal wants to redline our DPA; Stampli has offered a 20% discount. Helen has final sign-off, decision expected before Dec 19 board meeting. I committed to connecting them with the Corvane Freight reference by Dec 2."
+        }
+      ]
+    },
+    {
+      "id": "brightpath-health",
+      "name": "BrightPath Health",
+      "industry": "Outpatient clinics network, 3,200 employees",
+      "deal_value": "$264,000 ARR",
+      "stage": "Negotiation",
+      "calls": [
+        {
+          "date": "2026-09-15",
+          "type": "Discovery call",
+          "notes": "Discovery call with BrightPath Health. Attendee: Sofia Marquez (VP Finance Operations). 38 clinics, each with local purchasing; 6,000 invoices/month across medical supplies vendors. Major pain: duplicate payments - found $410k of duplicates in last internal audit. ERP: Oracle Fusion. Sofia's boss (CFO Greg Thompson) is pushing for vendor consolidation. Sofia hates long sales cycles - asked us to 'skip the slideware'."
+        },
+        {
+          "date": "2026-10-02",
+          "type": "Technical deep dive",
+          "notes": "Technical deep dive with BrightPath Health. Attendees: Sofia Marquez, Ken Watanabe (Oracle admin), Lisa Ford (Compliance). Lisa required HIPAA BAA even though invoices rarely contain PHI - non-negotiable. Ken worried about Oracle Fusion sync latency; our connector does 15-minute batch, he wants near-real-time for PO matching. Competitor: Coupa is incumbent for procurement and pitching their AP module as 'free add-on'. Sofia said Coupa AP was clunky in their sandbox."
+        },
+        {
+          "date": "2026-10-29",
+          "type": "Pricing call",
+          "notes": "Pricing call with BrightPath Health. Sofia Marquez and Greg Thompson (CFO). Greg's objection: 'Why pay for AP automation when Coupa throws it in?' Response that landed: showed total cost including Coupa AP implementation services ($120k) and duplicate-payment detection which Coupa lacks; Greg said 'the duplicate detection alone pays for it'. Greg asked for 3-year price lock. Sofia asked us to send BAA draft to Lisa."
+        },
+        {
+          "date": "2026-11-18",
+          "type": "Negotiation",
+          "notes": "Negotiation with BrightPath Health. Sofia Marquez and procurement lead Tom Becker. Tom pushing for 15% discount and net-60 payment terms. We agreed to 3-year price lock with 5% annual uplift cap instead of discount; Tom accepted pending Greg. Lisa approved BAA. Ken still wants real-time Oracle sync - I said webhook-based sync is on roadmap for Q1 2027. Target signature Dec 15."
+        }
+      ]
+    },
+    {
+      "id": "kestrel-manufacturing",
+      "name": "Kestrel Manufacturing",
+      "industry": "Industrial components manufacturer, 900 employees",
+      "deal_value": "$98,000 ARR",
+      "stage": "Closed Lost",
+      "calls": [
+        {
+          "date": "2026-08-12",
+          "type": "Discovery call",
+          "notes": "Discovery with Kestrel Manufacturing. Attendee: Brian Cole (AP Supervisor). 4,000 invoices/month, SAP Business One. Pain: approval bottlenecks - plant managers approve invoices late. Brian is enthusiastic but has no budget authority."
+        },
+        {
+          "date": "2026-08-28",
+          "type": "Demo",
+          "notes": "Demo to Kestrel Manufacturing. Brian Cole only - CFO Nadia Hussain did not attend. Focused demo on automation features and headcount savings ('reduce AP team by 3 FTEs'). Brian loved it. Competitor: BILL mentioned as cheaper option."
+        },
+        {
+          "date": "2026-09-25",
+          "type": "Pricing call",
+          "notes": "Pricing with Kestrel Manufacturing. Nadia Hussain (CFO) joined for the first time. Nadia reacted badly to the headcount-reduction pitch - her AP team is unionized and she said layoffs were a non-starter. Price objection vs BILL at half our price. We discounted 25% immediately, which Nadia read as a sign the original price was inflated."
+        },
+        {
+          "date": "2026-10-14",
+          "type": "Closed lost",
+          "notes": "Kestrel Manufacturing - CLOSED LOST to BILL. Loss reasons from Brian: (1) we never engaged the economic buyer (Nadia) until the pricing call, (2) headcount-reduction messaging alienated the CFO, (3) discounting early destroyed price credibility. Lesson: get the CFO in the room by the demo; lead with cash-flow/discount capture and error prevention rather than layoffs; trade price for term instead of discounting."
+        }
+      ]
+    },
+    {
+      "id": "corvane-freight",
+      "name": "Corvane Freight",
+      "industry": "Trucking & freight brokerage, 1,100 employees",
+      "deal_value": "$142,000 ARR",
+      "stage": "Closed Won",
+      "calls": [
+        {
+          "date": "2026-06-03",
+          "type": "Discovery call",
+          "notes": "Discovery with Corvane Freight. Attendees: Elena Ruiz (CFO), Sam Lee (AP Lead). Pain: carrier invoices with detention and lumper fees causing disputes; missing early-pay discounts. ERP NetSuite. Elena engaged from day one."
+        },
+        {
+          "date": "2026-06-24",
+          "type": "Demo",
+          "notes": "Demo for Corvane Freight using their own 50 freight bills - 47 correct. Accuracy on their own documents ended the OCR skepticism immediately. Competitor Stampli in the mix."
+        },
+        {
+          "date": "2026-07-15",
+          "type": "Closed won",
+          "notes": "Corvane Freight - CLOSED WON at $142k ARR, 3-year term. Win reasons from Elena: (1) live demo on their own freight invoices beat Stampli's canned demo, (2) ROI framed around early-payment discount capture ($180k/yr) not headcount, (3) we offered a 60-day paid pilot credited to year one instead of a discount, (4) 6-week NetSuite implementation plan. Elena agreed to be a reference for other freight companies."
+        }
+      ]
+    }
+  ]
+}
